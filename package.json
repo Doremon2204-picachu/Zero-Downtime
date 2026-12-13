@@ -1,0 +1,18 @@
+{
+  "name": "webdev-cicd-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Express + PostgreSQL + React app with Jest, Supertest, React Testing Library, and GitHub Actions CI/CD",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "db:setup:test": "npm run db:setup:test --workspace=backend",
+    "test:backend": "npm test --workspace=backend",
+    "test:frontend": "npm test --workspace=frontend",
+    "test": "npm run test:backend && npm run test:frontend"
+  }
+}
