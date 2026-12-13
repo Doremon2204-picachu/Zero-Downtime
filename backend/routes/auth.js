@@ -35,7 +35,7 @@ router.post('/register', async (req, res, next) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    const existing = await query('SELECT id FROM broken_users_table WHERE email = $1', [
+    const existing = await query('SELECT id FROM users WHERE email = $1', [
       normalizedEmail,
     ]);
     if (existing.rows.length > 0) {
